@@ -1,0 +1,9 @@
+select
+    z.id AS zone_id,
+    z.name AS zone_name,
+    COUNT(s.id) AS total_spaces,
+    SUMcase when s.occupied = false then 1 else 0 end) AS free_spaces
+from zones z
+left join spaces s ON s.zone_id = z.id
+group by z.id, z.name
+order by z.id;
